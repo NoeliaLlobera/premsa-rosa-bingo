@@ -1,0 +1,139 @@
+.recompte {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--ink-suau);
+}
+
+.historial-llista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historial-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  border: 2px solid var(--rosa-200);
+  border-radius: 1.3rem;
+  box-shadow: 0 6px 16px rgba(201, 48, 114, 0.07);
+}
+
+.historial-ordre {
+  flex: 0 0 auto;
+  min-width: 2.6rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--rosa-400);
+}
+
+.historial-cercle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rosa-400), var(--rosa-600));
+  border-radius: 50%;
+}
+
+.historial-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.historial-info h2 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.historial-info p {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-suau);
+  overflow-wrap: anywhere;
+}
+
+.historial-hora {
+  flex: 0 0 auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-suau);
+}
+
+.buit {
+  padding: clamp(2rem, 6vw, 3rem) 1.4rem;
+  text-align: center;
+  background: #fff;
+  border: 2px dashed var(--rosa-300);
+  border-radius: 2rem;
+}
+
+.buit-icona {
+  margin: 0;
+  font-size: 2.8rem;
+  color: var(--rosa-400);
+}
+
+.buit-titol {
+  margin: 0.4rem 0 0.3rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.buit-text {
+  max-width: 38ch;
+  margin: 0 auto 1.4rem;
+  color: var(--ink-suau);
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .historial-fila {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'ordre hora'
+      'cercle info';
+    column-gap: 0.9rem;
+    row-gap: 0.45rem;
+    align-items: center;
+    padding: 0.85rem 1rem;
+  }
+
+  .historial-ordre {
+    grid-area: ordre;
+    min-width: 0;
+  }
+
+  .historial-hora {
+    grid-area: hora;
+    justify-self: end;
+  }
+
+  .historial-cercle {
+    grid-area: cercle;
+  }
+
+  .historial-info {
+    grid-area: info;
+  }
+}

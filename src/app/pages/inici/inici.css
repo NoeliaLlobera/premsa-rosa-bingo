@@ -1,0 +1,134 @@
+.inici {
+  position: relative;
+  overflow: hidden;
+  max-width: 760px;
+  margin: clamp(1rem, 4vh, 3rem) auto 0;
+  padding: clamp(2.2rem, 6vw, 4rem) clamp(1.4rem, 5vw, 3.5rem);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.82);
+  border: 2px solid var(--rosa-200);
+  border-radius: 2.2rem;
+  box-shadow: var(--ombra);
+}
+
+.inici-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rosa-600);
+}
+
+.inici-titol {
+  margin: 0;
+  font-size: clamp(2.9rem, 10vw, 5rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--rosa-600);
+}
+
+.inici-text {
+  max-width: 46ch;
+  margin: 1.1rem auto 1.9rem;
+  font-size: clamp(1rem, 2.4vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--ink-suau);
+}
+
+.inici-boto {
+  min-width: min(100%, 18rem);
+}
+
+.inici-progres {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink-suau);
+}
+
+.inici-reinicia {
+  margin-top: 0.6rem;
+}
+
+.inici-enllacos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.9rem;
+}
+
+.nota {
+  position: absolute;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--rosa-300);
+  user-select: none;
+  animation: flota 5s ease-in-out infinite;
+}
+
+.nota-1 {
+  top: 9%;
+  left: 7%;
+}
+
+.nota-2 {
+  top: 16%;
+  right: 8%;
+  animation-delay: -1.6s;
+}
+
+.nota-3 {
+  bottom: 12%;
+  left: 11%;
+  animation-delay: -2.8s;
+}
+
+.nota-4 {
+  right: 12%;
+  bottom: 8%;
+  animation-delay: -0.7s;
+}
+
+@keyframes flota {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .nota {
+    font-size: 1.5rem;
+    opacity: 0.75;
+  }
+
+  .nota-1 {
+    top: 2.5%;
+    left: 6%;
+  }
+
+  .nota-2 {
+    top: 2.5%;
+    right: 6%;
+  }
+
+  .nota-3 {
+    bottom: 3%;
+    left: 6%;
+  }
+
+  .nota-4 {
+    right: 6%;
+    bottom: 3%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nota {
+    animation: none;
+  }
+}

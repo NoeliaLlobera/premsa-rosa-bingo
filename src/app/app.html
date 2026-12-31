@@ -1,0 +1,22 @@
+<header class="capcalera">
+  <a class="marca" routerLink="/" aria-label="Premsa Rosa, tornar a l'inici">
+    <span class="marca-cor" aria-hidden="true"></span>
+    <span class="marca-text">
+      Premsa Rosa
+      <small>Bingo Musical</small>
+    </span>
+  </a>
+
+  <nav class="navegacio" aria-label="Navegació principal">
+    <a routerLink="/" routerLinkActive="actiu" [routerLinkActiveOptions]="{ exact: true }">Inici</a>
+    <a routerLink="/numeros" routerLinkActive="actiu">Números</a>
+    <a routerLink="/joc" routerLinkActive="actiu">Joc</a>
+    <a routerLink="/historial" routerLinkActive="actiu">Historial</a>
+  </nav>
+</header>
+
+<main class="contingut">
+  <router-outlet />´
+</main>
+
+<footer class="peu"><span aria-hidden="true"></span> Bon 2027 a tothom</footer>

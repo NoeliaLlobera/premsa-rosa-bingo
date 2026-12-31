@@ -1,0 +1,38 @@
+<section class="inici">
+  <div class="inici-decoracio" aria-hidden="true">
+    <span class="nota nota-1">♪</span>
+    <span class="nota nota-2">♫</span>
+    <span class="nota nota-3">♪</span>
+    <span class="nota nota-4">♫</span>
+  </div>
+
+  <p class="inici-kicker">Bingo Musical</p>
+  <h1 class="inici-titol">Premsa Rosa</h1>
+  <p class="inici-text">
+
+  </p>
+
+  <button
+    type="button"
+    class="btn btn-primari btn-gran inici-boto"
+    (click)="comenca()"
+    [disabled]="bingo.carregant() || !!bingo.error()"
+  >
+    {{ etiquetaBoto() }}
+  </button>
+
+  @if (bingo.hiHaTirades()) {
+    <p class="inici-progres">
+      {{ bingo.enCurs() ? 'Partida en curs' : 'Partida acabada' }} ·
+      <strong>{{ bingo.jugats() }} de {{ bingo.total() }}</strong> números jugats
+    </p>
+    <button type="button" class="btn btn-fantasma inici-reinicia" (click)="reinicia()">
+      Reinicia el joc
+    </button>
+  }
+
+  <div class="inici-enllacos">
+    <a class="btn btn-secundari" routerLink="/numeros">Consulta els números</a>
+    <a class="btn btn-secundari" routerLink="/historial">Historial</a>
+  </div>
+</section>

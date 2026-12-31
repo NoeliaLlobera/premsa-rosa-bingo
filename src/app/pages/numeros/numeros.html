@@ -1,0 +1,28 @@
+<section class="pagina">
+  <header class="pagina-capcalera">
+    <p class="kicker">Catàleg</p>
+    <h1>Números</h1>
+    <p class="subtitol">Tots els números disponibles per jugar al Bingo Musical.</p>
+  </header>
+
+  @if (bingo.carregant()) {
+    <p class="estat">Carregant els números…</p>
+  } @else if (bingo.error()) {
+    <p class="missatge-error">{{ bingo.error() }}</p>
+  } @else {
+    <ul class="numeros-graella">
+      @for (numero of bingo.numeros(); track numero.numero) {
+        <li class="numero-targeta">
+          <span class="numero-cercle" aria-hidden="true">{{ numero.numero }}</span>
+          <div class="numero-info">
+            <span class="sr-only">Número {{ numero.numero }}:</span>
+            <h2>{{ numero.titol }}</h2>
+            @if (numero.artista) {
+              <p>{{ numero.artista }}</p>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,220 @@
+:root {
+  --rosa-50: #fff5f9;
+  --rosa-100: #ffe4ef;
+  --rosa-200: #ffc4da;
+  --rosa-300: #ff9ec1;
+  --rosa-400: #fa74a5;
+  --rosa-500: #ec4b8b;
+  --rosa-600: #cf2f73;
+  --rosa-700: #a11c58;
+  --ink: #3a0b25;
+  --ink-suau: #7b4a62;
+  --ombra: 0 18px 50px rgba(201, 48, 114, 0.16);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family:
+    ui-rounded,
+    'SF Pro Rounded',
+    'Nunito',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.45;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 158, 193, 0.35), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(255, 196, 218, 0.4), transparent 45%), var(--rosa-50);
+  background-attachment: fixed;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.contingut {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(1.2rem, 4vw, 2.4rem) clamp(1rem, 4vw, 2rem) 2.5rem;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--rosa-500);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Botons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.35rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primari {
+  color: #fff;
+  background: linear-gradient(135deg, var(--rosa-400), var(--rosa-600));
+  box-shadow: 0 10px 24px rgba(232, 76, 138, 0.35);
+}
+
+.btn-primari:not(:disabled):hover {
+  box-shadow: 0 14px 30px rgba(232, 76, 138, 0.45);
+}
+
+.btn-secundari {
+  color: var(--rosa-700);
+  background: #fff;
+  border-color: var(--rosa-200);
+  box-shadow: 0 4px 12px rgba(201, 48, 114, 0.08);
+}
+
+.btn-secundari:hover {
+  background: var(--rosa-50);
+  border-color: var(--rosa-400);
+}
+
+.btn-fantasma {
+  color: var(--rosa-700);
+  background: transparent;
+}
+
+.btn-fantasma:hover {
+  background: var(--rosa-100);
+}
+
+.btn-gran {
+  min-height: 3.6rem;
+  padding: 0.95rem 2.1rem;
+  font-size: clamp(1.08rem, 2.6vw, 1.25rem);
+}
+
+/* Estructura de pàgina */
+.pagina {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.pagina-capcalera {
+  margin-bottom: 1.6rem;
+}
+
+.kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rosa-600);
+}
+
+.pagina-capcalera h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--rosa-600);
+}
+
+.subtitol {
+  margin: 0.45rem 0 0;
+  font-size: 1.02rem;
+  color: var(--ink-suau);
+}
+
+.estat {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--ink-suau);
+}
+
+.missatge-error {
+  padding: 1.1rem 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--rosa-700);
+  background: var(--rosa-100);
+  border: 2px solid var(--rosa-300);
+  border-radius: 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,86 @@
+<section class="joc">
+  @if (bingo.carregant()) {
+    <p class="estat">Carregant els números…</p>
+  } @else if (bingo.error()) {
+    <p class="missatge-error">{{ bingo.error() }}</p>
+  } @else {
+    @if (!bingo.hiHaTirades()) {
+      <div class="joc-intro">
+        <p class="kicker">Bingo Musical</p>
+        <h1>Tot a punt?</h1>
+        <p class="joc-intro-text">
+          Prem el botó per començar. Es triarà un número a l'atzar i la seva cançó sonarà sola.
+        </p>
+        <button type="button" class="btn btn-primari btn-gran" (click)="comencaPartida()">
+          Comença el Bingo
+        </button>
+      </div>
+    } @else {
+      <div class="joc-progres">
+        <p>
+          Jugats <strong>{{ bingo.jugats() }}</strong> de <strong>{{ bingo.total() }}</strong>
+        </p>
+        <div
+          class="progres-barra"
+          role="progressbar"
+          aria-label="Números jugats"
+          aria-valuemin="0"
+          [attr.aria-valuenow]="bingo.jugats()"
+          [attr.aria-valuemax]="bingo.total()"
+        >
+          <span [style.width.%]="percentatge()"></span>
+        </div>
+      </div>
+
+      @if (bingo.actual(); as numero) {
+        <div class="joc-numero">
+          <p class="joc-numero-etiqueta">Número</p>
+          <p class="joc-numero-xifra">{{ numero.numero }}</p>
+        </div>
+
+        <div class="joc-titol" [class.revelat]="titolVisible()" aria-live="polite">
+          @if (titolVisible()) {
+            <p class="joc-titol-kicker">Títol</p>
+            <h1 class="joc-titol-nom">{{ numero.titol }}</h1>
+            @if (numero.artista) {
+              <p class="joc-titol-artista">{{ numero.artista }}</p>
+            }
+          } @else {
+            <p class="joc-titol-amagat"><span aria-hidden="true">🔒</span> ???</p>
+            <p class="joc-titol-ajuda">
+
+            </p>
+          }
+        </div>
+      }
+    }
+
+    <app-reproductor
+      #reproductor
+      [hidden]="!bingo.hiHaTirades()"
+      (tempsActual)="enTemps($event)"
+      (reproduccioFinalitzada)="enFinalitzar()"
+    />
+
+    @if (bingo.hiHaTirades()) {
+      <div class="joc-accions">
+        @if (!bingo.totsJugats()) {
+          <button type="button" class="btn btn-primari btn-gran" (click)="seguent()">
+            Següent número
+          </button>
+          <button type="button" class="btn btn-fantasma" (click)="nouJoc()">Nou joc</button>
+        } @else {
+          <div class="joc-final" role="status">
+            <p>
+              <span aria-hidden="true">🎉</span> <strong>Bingo!</strong> Ja s'han jugat tots els
+              números.
+            </p>
+            <button type="button" class="btn btn-primari btn-gran" (click)="nouJoc()">
+              Nou joc
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,47 @@
+<section class="pagina">
+  <header class="pagina-capcalera">
+    <p class="kicker">Partida actual</p>
+    <h1>Historial</h1>
+    <p class="subtitol">Els números que ja s'han jugat, del més recent al més antic.</p>
+  </header>
+
+  @if (bingo.carregant()) {
+    <p class="estat">Carregant els números…</p>
+  } @else if (bingo.error()) {
+    <p class="missatge-error">{{ bingo.error() }}</p>
+  } @else if (tirades().length === 0) {
+    <div class="buit">
+      <p class="buit-icona" aria-hidden="true">♪</p>
+      <p class="buit-titol">Encara no s'ha jugat cap número.</p>
+      <p class="buit-text">
+        Quan comencis la partida, aquí veuràs tots els números que vagin sortint.
+      </p>
+      <a class="btn btn-primari" routerLink="/joc">Ves al joc</a>
+    </div>
+  } @else {
+    <p class="recompte">
+      <strong>{{ tirades().length }}</strong> de <strong>{{ bingo.total() }}</strong> números jugats
+    </p>
+
+    <ol class="historial-llista">
+      @for (tirada of tirades(); track tirada.numero) {
+        <li class="historial-fila">
+          <span class="historial-ordre" [attr.aria-label]="'Tirada ' + tirada.ordre"
+            >#{{ tirada.ordre }}</span
+          >
+          <span class="historial-cercle" aria-hidden="true">{{ tirada.numero }}</span>
+          <div class="historial-info">
+            <span class="sr-only">Número {{ tirada.numero }}:</span>
+            <h2>{{ tirada.titol }}</h2>
+            @if (tirada.artista) {
+              <p>{{ tirada.artista }}</p>
+            }
+          </div>
+          <time class="historial-hora" [attr.datetime]="tirada.instant">{{
+            formatInstant(tirada.instant)
+          }}</time>
+        </li>
+      }
+    </ol>
+  }
+</section>
